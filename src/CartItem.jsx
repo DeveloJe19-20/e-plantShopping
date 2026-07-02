@@ -10,16 +10,16 @@ const CartItem = ({ onContinueShopping }) => {
   // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
       let total = 0;
-      cart.forEach(item => {
-        const quantity = item.quantity;
-        const cost = item.cost;
-        let plant_cost = parseFloat(item.cost.substring(1));
-        let total_cart_cost = plant_cost * quantity;
-        total += total_cart_cost;
-      }
-      );
 
-      return total;
+    cart.forEach(item => {
+      const quantity = item.quantity;
+      const plantCost = parseFloat(item.cost.substring(1));
+      const itemSubtotal = plantCost * quantity;
+  
+      total += itemSubtotal;
+    });
+  
+    return total;
   };
 
   const handleContinueShopping = (e) => {
