@@ -9,27 +9,50 @@ const CartItem = ({ onContinueShopping }) => {
 
   // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
- 
+      let total = 0;
+      cart.forEach(item => {
+        const quantity = item.quantity;
+        const cost = item.cost;
+        let plant_cost = parseFloat(item.cost.substring(1));
+        let total_cart_cost = plant_cost * quantity;
+        total += total_cart_cost;
+      }
+      );
+
+      return total;
   };
 
   const handleContinueShopping = (e) => {
-   
+      onContinueShopping(e);
   };
 
+  const handleCheckoutShopping = (e) => {
+    alert('Functionality to possibly be added for future reference');
+  };
 
 
   const handleIncrement = (item) => {
+        dispatch(updateQuantity({ name: item.name, quantity: item.quantity + 1 }));
   };
 
   const handleDecrement = (item) => {
-   
+       if (item.quantity > 1) {
+          dispatch(updateQuantity({ name: item.name, quantity: item.quantity - 1 }));
+       }
+       else {
+          dispatch(removeItem({name: item.name}));
+       }
   };
 
   const handleRemove = (item) => {
+        dispatch(removeItem({name: item.name}));
+
   };
 
   // Calculate total cost based on quantity for an item
   const calculateTotalCost = (item) => {
+      const total_cost = parseFloat(item.cost.substring(1)) * item.quantity;
+      return total_cost;
   };
 
   return (
